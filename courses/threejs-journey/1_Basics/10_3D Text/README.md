@@ -102,7 +102,7 @@ const textGeometry = new TextGeometry('Kyoungah', {
   bevelEnabled: true, // 베벨 적용 여부
   bevelThickness: 0.03, // 텍스트 두께 방향의 베벨 깊이
   bevelSize: 0.02, // 텍스트 윤곽선에서 베벨이 확장되는 거리
-  bevelOffset: 0, // 글자의 윤곽에서 베벨이 시작되는 위치를 조정하는 값
+  bevelOffset: 0, // 텍스트 윤곽선에서 베벨이 시작되는 위치를 조정하는 거리
   bevelSegments: 5, // 베벨을 구성하는 세그먼트 수
 });
 ```
@@ -112,60 +112,76 @@ const textGeometry = new TextGeometry('Kyoungah', {
   - 세그먼트 수를 줄이면 폴리곤 수가 줄어드는 대신 곡선과 베벨이 각져 보일 수 있다.
     - **로우 폴리(Low Poly)**: 적은 수의 폴리곤(주로 삼각형)으로 3D 모델을 구성하는 방식.
 
-> **베벨(bevel)**은 물체의 날카로운 모서리를 비스듬하게 깎아내는 처리이다. 책상 모서리를 살짝 깎아 날카롭지 않게 만드는 것을 떠올리면 이해하기 쉽다.
+> **베벨(bevel)**은 물체의 날카로운 모서리를 비스듬하게 깎아내는 처리이다.
 >
-> 3D 텍스트에서는 글자의 앞·뒷면과 옆면이 만나는 테두리에 적용한다. 이 부분에 빛이 반사되면서 글자의 입체감이 더 잘 드러난다.
+> - 책상 모서리를 살짝 깎아 날카롭지 않게 만드는 것을 떠올리면 이해하기 쉽다.
+> - 3D 텍스트에서는 글자의 앞·뒷면과 옆면이 만나는 테두리에 적용한다.
+>   - 이 부분에 빛이 반사되면서 글자의 입체감이 더 잘 드러난다.
 
 ## Center the text
 
 ### Bounding
 
-- **Bounding** : **Geometry**가 공간에서 얼마나 많은 영역을 차지하고 있는지 알려주는 정보.
+- **Bounding**: **Geometry**가 공간에서 얼마나 많은 영역을 차지하고 있는지 알려주는 정보.
   - 박스(Box) 또는 구(Sphere) 형태로 표현할 수 있다.
 
 #### 1. 바운딩 박스 계산하기
 
-- Three.js에서는 기본적으로 구 형태의 바운딩(Bounding Sphere)을 사용한다.
-- 더 정확한 계산을 위해 **바운딩 박스(Bounding Box)**를 사용할 수 있다.
+- Three.js는 필요할 때 물체를 감싸는 구를 자동으로 계산한다. 이를 **바운딩 구(Bounding Sphere)**라고 한다.
+- 여기서는 각 축의 최소·최대 좌표를 이용해 텍스트의 중심을 구하기 위해 **바운딩 박스(Bounding Box)**를 직접 계산한다.
 
 ```typescript
-
 // 생략
 
-textGeometry.computeBoundingBox()
+textGeometry.computeBoundingBox();
 
 // Geometry의 boundingBox 속성을 통해 계산된 바운딩 박스를 확인할 수 있다.
-console.log(textGeometry.boundingBox)
+console.log(textGeometry.boundingBox);
 ```
 
-- 결과는 Box3라는 객체로 반환된다. 이 객체에는 두 가지 속성이 있습니다.
-  - max: 바운딩 박스의 최대 좌표
-  - min: 바운딩 박스의 최소 좌표
-    - bevelThickness와 bevelSize의 영향 때문 min 속성의 값은 0이 아니다.
+- `computeBoundingBox()`는 계산 결과를 반환하는 대신, Geometry의 `boundingBox` 속성을 `Box3` 객체로 갱신한다. 이 객체에는 다음 두 가지 속성이 있다.
+  - `max`: 바운딩 박스의 최대 좌표.
+  - `min`: 바운딩 박스의 최소 좌표.
+    - `bevelThickness`와 `bevelSize`의 영향 때문에 `min` 속성의 값은 0이 아니다.
 
 #### 2. Geometry의 위치 이동하기
 
 - 이제 Geometry의 크기를 알게 되었으므로 객체의 위치를 이동할 수 있다.
-  - 메시(Mesh)를 이동하는 대신 Geometry 자체를 이동할 것이다.
-    - 이렇게 하면 메시의 위치는 여전히 씬(Scene)의 중앙에 유지되면서, 메시 내부의 텍스트 Geometry도 중앙에 배치됩니다.
-    - 이를 위해 computeBoundingBox()를 호출한 직후, Geometry의 translate(...) 메서드를 사용할 수 있습니다.
+  - `Mesh`를 이동하는 대신 Geometry 자체를 이동한다.
+    - 이렇게 하면 `Mesh`의 위치를 바꾸지 않고, `Mesh`의 로컬 원점을 기준으로 텍스트 Geometry를 이동할 수 있다.
+    - `computeBoundingBox()`를 호출한 직후, Geometry의 `translate()` 메서드를 사용할 수 있다.
 
 ```typescript
+// 각 축의 최대 좌표에 0.5를 곱한 값을 빼서, 텍스트를 중앙 방향으로 이동시킨다.
+
 textGeometry.translate(
-    - textGeometry.boundingBox.max.x * 0.5,
-    - textGeometry.boundingBox.max.y * 0.5,
-    - textGeometry.boundingBox.max.z * 0.5
-)
+  -textGeometry.boundingBox.max.x * 0.5,
+  -textGeometry.boundingBox.max.y * 0.5,
+  -textGeometry.boundingBox.max.z * 0.5,
+);
 ```
 
 #### 3. 베벨 값을 고려해 더 정확하게 중앙 정렬하기
 
-### center() method
+```typescript
+// 더욱 정확하게 중앙에 배치하고 싶다면, bevelSize 값인 0.02도 빼주어야 한다.
+textGeometry.translate(
+  -(textGeometry.boundingBox.max.x - 0.02) * 0.5, // bevelSize 빼기
+  -(textGeometry.boundingBox.max.y - 0.02) * 0.5, // bevelSize 빼기
+  -(textGeometry.boundingBox.max.z - 0.03) * 0.5, // bevelThickness 빼기
+);
+```
+
+### `center()`
+
+- `center()`는 내부에서 바운딩 박스를 계산하고, 그 중심이 Geometry의 로컬 원점 `(0, 0, 0)`에 오도록 Geometry를 이동한다.
+  - `Mesh`의 위치는 변경하지 않는다.
+- 앞에서 직접 `translate()`로 중앙 정렬하는 방식 대신 사용할 수 있다.
 
 ```typescript
 // 생략
 
-textGeometry.center()
+textGeometry.center();
 ```
 
 ## Add a matcap material
