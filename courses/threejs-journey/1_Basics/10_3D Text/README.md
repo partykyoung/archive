@@ -54,6 +54,30 @@ fontLoader.load(
 );
 ```
 
+### TextureLoader와의 차이
+
+- FontLoader는 이전에 사용한 TextureLoader와 비슷한 방식으로 동작한다.
+- TextureLoader.load()는 Texture 객체를 즉시 반환하므로, 이미지 로딩이 완료되기 전에도 Material에 전달할 수 있다.
+- 반면 FontLoader.load()는 Font 객체를 즉시 반환하지 않는다.
+  - 따라서 Font를 사용하는 코드는 로딩이 완료된 후 실행되는 onLoad Callback 내부에 작성해야 한다.
+
+### loadAsync()
+
+- loadAsync()를 사용하여 await를 사용하면 Callback 내부에 코드를 작성하지 않고도 Font 객체를 전달받을 수 있다.
+
+```typescript
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+
+const fontLoader = new FontLoader();
+
+const font = fontLoader.loadAsync(
+  './static/fonts/helvetiker_regular.typeface.json'
+);
+
+console.log('loaded');
+console.log(font);
+```
+
 ## Create the geometry
 
 ## Center the text
