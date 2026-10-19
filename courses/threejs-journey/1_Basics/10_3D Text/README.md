@@ -82,10 +82,11 @@ console.log(font);
 
 ## Create the geometry
 
-- 3D Text를 생성하려면 **[`TextGeometry`](https://threejs.org/docs/?q=TextGeometry#TextGeometry)**를 사용해야한다.
+- 3D 텍스트를 생성하려면 **[`TextGeometry`](https://threejs.org/docs/?q=TextGeometry#TextGeometry)**를 사용해야 한다.
 
 ```typescript
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 
 const fontLoader = new FontLoader();
 
@@ -95,23 +96,77 @@ const font = await fontLoader.loadAsync(
 
 const textGeometry = new TextGeometry('Kyoungah', {
   font,
-  size: 0.5, // font 크기
-  depth: 0.2, // font 두꼐
-  curveSegments: 12, // font 곡선을 얼마나 부드럽게 표현할지 결정하는 값
-  bevelEnabled: true, // font 모서리를 둥글게 다듬는 기능을 활성화할지 결정
-  bevelThickness: 0.03, // 모서리를 둥글게 처리하는 부분의 깊이
-  bevelSize: 0.02, // 모서리를 둥글게 처리하는 부분의 크기
+  size: 0.5, // 텍스트 크기
+  depth: 0.2, // 텍스트 두께
+  curveSegments: 12, // 텍스트 곡선을 얼마나 부드럽게 표현할지 결정하는 값
+  bevelEnabled: true, // 베벨 적용 여부
+  bevelThickness: 0.03, // 텍스트 두께 방향의 베벨 깊이
+  bevelSize: 0.02, // 텍스트 윤곽선에서 베벨이 확장되는 거리
   bevelOffset: 0, // 글자의 윤곽에서 베벨이 시작되는 위치를 조정하는 값
-  bevelSegments: 5, // 둥글게 처리한 모서리를 얼마나 부드럽게 표현할지 결정
+  bevelSegments: 5, // 베벨을 구성하는 세그먼트 수
 });
-
 ```
 
-- **Text Geometry**를 생성하는 작업은 컴퓨터 입장에서 시간도 오래 걸리고 처리도 까다로운 작업이다.
-  - 따라서 **Text Geometry**를 너무 자주 생성하지 않도록 주의하고, `curveSegments`와 `bevelSegments` 속성 값을 줄여 가능한 Low Poly 상태를 유지 하는 것이 좋다.
-    - **Low Poly** : 적은 수의 폴리곤(주로 삼각형)으로 3D 모델을 구성하는 방식
+- 텍스트가 길거나 세그먼트 수가 많을수록 **`TextGeometry`** 생성 비용이 커질 수 있다.
+  - 불필요한 재생성을 피하고, 원하는 모양을 유지하는 범위에서 `curveSegments`와 `bevelSegments` 값을 조절하는 것이 좋다.
+  - 세그먼트 수를 줄이면 폴리곤 수가 줄어드는 대신 곡선과 베벨이 각져 보일 수 있다.
+    - **로우 폴리(Low Poly)**: 적은 수의 폴리곤(주로 삼각형)으로 3D 모델을 구성하는 방식.
+
+> **베벨(bevel)**은 물체의 날카로운 모서리를 비스듬하게 깎아내는 처리이다. 책상 모서리를 살짝 깎아 날카롭지 않게 만드는 것을 떠올리면 이해하기 쉽다.
+>
+> 3D 텍스트에서는 글자의 앞·뒷면과 옆면이 만나는 테두리에 적용한다. 이 부분에 빛이 반사되면서 글자의 입체감이 더 잘 드러난다.
 
 ## Center the text
+
+### Bounding
+
+- **Bounding** : **Geometry**가 공간에서 얼마나 많은 영역을 차지하고 있는지 알려주는 정보.
+  - 박스(Box) 또는 구(Sphere) 형태로 표현할 수 있다.
+
+#### 1. 바운딩 박스 계산하기
+
+- Three.js에서는 기본적으로 구 형태의 바운딩(Bounding Sphere)을 사용한다.
+- 더 정확한 계산을 위해 **바운딩 박스(Bounding Box)**를 사용할 수 있다.
+
+```typescript
+
+// 생략
+
+textGeometry.computeBoundingBox()
+
+// Geometry의 boundingBox 속성을 통해 계산된 바운딩 박스를 확인할 수 있다.
+console.log(textGeometry.boundingBox)
+```
+
+- 결과는 Box3라는 객체로 반환된다. 이 객체에는 두 가지 속성이 있습니다.
+  - max: 바운딩 박스의 최대 좌표
+  - min: 바운딩 박스의 최소 좌표
+    - bevelThickness와 bevelSize의 영향 때문 min 속성의 값은 0이 아니다.
+
+#### 2. Geometry의 위치 이동하기
+
+- 이제 Geometry의 크기를 알게 되었으므로 객체의 위치를 이동할 수 있다.
+  - 메시(Mesh)를 이동하는 대신 Geometry 자체를 이동할 것이다.
+    - 이렇게 하면 메시의 위치는 여전히 씬(Scene)의 중앙에 유지되면서, 메시 내부의 텍스트 Geometry도 중앙에 배치됩니다.
+    - 이를 위해 computeBoundingBox()를 호출한 직후, Geometry의 translate(...) 메서드를 사용할 수 있습니다.
+
+```typescript
+textGeometry.translate(
+    - textGeometry.boundingBox.max.x * 0.5,
+    - textGeometry.boundingBox.max.y * 0.5,
+    - textGeometry.boundingBox.max.z * 0.5
+)
+```
+
+#### 3. 베벨 값을 고려해 더 정확하게 중앙 정렬하기
+
+### center() method
+
+```typescript
+// 생략
+
+textGeometry.center()
+```
 
 ## Add a matcap material
 
