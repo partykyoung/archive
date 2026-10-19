@@ -1,12 +1,12 @@
 # 3D Text
 
 - Three.js에서는 **`TextGeometry`** 클래스를 사용하여 3D Text를 생성할 수 있다.
-  - **`TextGeometry`**를 사용하려면 Font를 지정해야 한다.
+  - **`TextGeometry`** 를 사용하려면 Font를 지정해야 한다.
   - Font는 **Typeface**라는 특정 JSON 형식으로 제공되어야 한다.
 
 ## How to get a typeface font
 
-- **`TextGeometry`**에서 사용할 Typeface 형식의 Font를 가져오는 방법은 여러 가지가 있다.
+- **`TextGeometry`** 에서 사용할 Typeface 형식의 Font를 가져오는 방법은 여러 가지가 있다.
 
 ### Font 변환하기
 
@@ -14,7 +14,7 @@
 
 ### Three.js에서 제공하는 Font 사용하기
 
-- Three.js는 **`TextGeometry`**에서 사용할 수 있는 Typeface 형식의 Font를 공식적으로 제공한다.
+- Three.js는 **`TextGeometry`** 에서 사용할 수 있는 Typeface 형식의 Font를 공식적으로 제공한다.
 
 ```typescript
 import { FontLoader } from 'three';
