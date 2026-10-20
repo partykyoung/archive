@@ -4,11 +4,11 @@
 
 ## Scene
 
-- 3D 공간에 배치되는 객체들을 관리하는 최상위 컨테이너.
-- Mesh, Light, Group 등 다양한 객체를 추가할 수 있다.
+- 3D 공간에 배치되는 객체들을 관리하는 최상위 컨테이너
+- `Mesh`, `Light`, `Group` 등 다양한 객체를 추가할 수 있다.
 - 객체들을 부모-자식 관계의 트리 구조(Scene Graph)로 관리한다.
   - 자식 객체의 위치, 회전, 크기 등은 부모 객체의 변환을 기준으로 적용된다.
-- Renderer는 Scene과 Camera를 전달받아 카메라에 보이는 장면을 렌더링한다.
+- `Renderer`는 `Scene`과 `Camera`를 전달받아 카메라에 보이는 장면을 렌더링한다.
 
 ```typescript
 import { Scene } from "three";
@@ -18,16 +18,17 @@ const scene = new Scene();
 
 ## Objects
 
-- Scene에 추가되는 3D 요소들은 Object3D를 기반으로 하는 객체로 관리된다.
-  - Mesh(3D 모델), Points(입자), Line(선), Light(조명), Group(그룹) 등 다양한 종류가 있다.
-- 객체는 위치(Position), 회전(Rotation), 크기(Scale) 등의 속성을 가지며, 이를 통해 3D 공간에서 배치하고 변형할 수 있다.
+- `Scene`에 추가되는 3D 요소들은 `Object3D`를 기반으로 하는 객체로 관리된다.
+  - `Mesh`(3D 모델), `Points`(입자), `Line`(선), `Light`(조명), `Group`(그룹) 등 다양한 종류가 있다.
+- 객체는 Position(위치), Rotation(회전), Scale(크기) 등의 속성을 가지며, 이를 통해 3D 공간에서 배치하고 변형할 수 있다.
 
-### [Mesh](https://threejs.org/docs/#Mesh)
+### [`Mesh`](https://threejs.org/docs/#Mesh)
 
-- Geometry와 Material을 결합하여 생성하는 3D 객체.
-  - **Geometry** : 객체의 형태를 정의하는 정점 및 관련 데이터.
-  - **Material** : 객체 표면의 시각적 속성을 정의하며, 색상, 질감, 투명도 등을 설정할 수 있다.
-- 생성한 Mesh를 Scene에 추가하면 렌더링 대상이 된다.
+- `Geometry`와 `Material`을 결합하여 생성하는 3D 객체
+  - **`Geometry`**: 객체의 형태를 정의하는 정점 및 관련 데이터
+  - **`Material`**: 객체 표면의 시각적 속성을 정의
+    - 색상, 질감, 투명도 등을 설정할 수 있다.
+- 생성한 `Mesh`를 `Scene`에 추가하면 렌더링 대상이 된다.
 
 ```typescript
 import { BoxGeometry, Mesh, MeshBasicMaterial } from "three";
@@ -43,18 +44,17 @@ const mesh = new Mesh(geometry, material);
 scene.add(mesh);
 ```
 
-- [`BoxGeometry`](https://threejs.org/docs/pages/BoxGeometry.html) : 너비(width), 높이(height), 깊이(depth)를 지정하여 직육면체 형태를 생성하는 Geometry
-- [`MeshBasicMaterial`](https://threejs.org/docs/pages/MeshBasicMaterial.html) : 조명의 영향을 받지 않는 기본 Material로, 단색이나 Wireframe 형태로 표현할 수 있다.
-
-
+- [`BoxGeometry`](https://threejs.org/docs/pages/BoxGeometry.html): `width`(너비), `height`(높이), `depth`(깊이)를 지정하여 직육면체 형태를 생성하는 `Geometry`
+- [`MeshBasicMaterial`](https://threejs.org/docs/pages/MeshBasicMaterial.html): 조명의 영향을 받지 않는 기본 `Material`
+  - 단색이나 Wireframe 형태로 표현할 수 있다.
 
 ## Camera
 
-- 3D Scene을 바라보는 시점과 화면에 보이는 영역을 정의하는 객체.
-- Camera 자체는 일반적인 렌더링 결과에 표시되지 않는다.
-- Renderer는 Camera의 위치와 방향을 기준으로 Scene을 렌더링한다.
-- 여러 개의 Camera를 생성할 수 있으며, 렌더링에 사용할 Camera를 전환할 수 있다.
-  - 보통 한 대의 Camera만 사용한다.
+- 3D `Scene`을 바라보는 시점과 화면에 보이는 영역을 정의하는 객체
+- `Camera` 자체는 일반적인 렌더링 결과에 표시되지 않는다.
+- `Renderer`는 `Camera`의 위치와 방향을 기준으로 `Scene`을 렌더링한다.
+- 여러 개의 `Camera`를 생성할 수 있으며, 렌더링에 사용할 `Camera`를 전환할 수 있다.
+  - 보통 한 대의 `Camera`만 사용한다.
 
 ```typescript
 import { PerspectiveCamera } from "three";
@@ -71,11 +71,11 @@ camera.position.z = 3;
 scene.add(camera);
 ```
 
-- [`PerspectiveCamera`](https://threejs.org/docs/#PerspectiveCamera) :
-  - 원근법을 적용하여 가까운 물체는 크게, 먼 물체는 작게 표현하는 Camera.
+- [`PerspectiveCamera`](https://threejs.org/docs/#PerspectiveCamera)
+  - 원근법을 적용하여 가까운 물체는 크게, 먼 물체는 작게 표현하는 `Camera`
   - 다음 4개의 매개변수를 사용하여 카메라의 시야 범위를 설정한다.
-    - **FOV (Field of View)** : 카메라의 수직 시야각을 도(degree) 단위로 설정한다.
-    - **Aspect Ratio** : 렌더링 영역의 너비를 높이로 나눈 비율
-    - **Near** : 카메라에서 렌더링할 수 있는 가장 가까운 거리
-    - **Far** : 카메라에서 렌더링할 수 있는 가장 먼 거리
+    - **FOV(Field of View)**: 카메라의 수직 시야각으로, 도(degree) 단위
+    - **Aspect Ratio**: 렌더링 영역의 너비를 높이로 나눈 비율
+    - **Near**: 카메라에서 렌더링할 수 있는 가장 가까운 거리
+    - **Far**: 카메라에서 렌더링할 수 있는 가장 먼 거리
   - Near보다 가깝거나 Far보다 먼 영역은 렌더링되지 않는다.
