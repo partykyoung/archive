@@ -7,9 +7,10 @@
   - **`quaternion`**: Quaternion(사원수)을 사용하여 객체의 회전을 설정한다.
     - `rotation`과 `quaternion`은 동일한 회전을 서로 다른 방식으로 표현하며, 값이 서로 동기화된다.
   - `Mesh`, `PerspectiveCamera` 등 `Object3D`를 상속받는 모든 객체는 이러한 속성을 가진다.
-- Three.js는 객체의 위치, 회전, 크기 정보를 Matrix(행렬)로 변환하여 렌더링에 사용한다.
-  - Matrix는 Three.js의 좌표 변환 및 GPU의 렌더링 과정에서 사용된다.
-  - 이러한 속성을 제공하므로 일반적인 경우 개발자가 Matrix를 직접 계산하거나 조작할 필요가 없다.
+- Three.js는 `position`, `rotation`(또는 `quaternion`), `scale`을 기반으로 Matrix(행렬)를 자동으로 생성하고 갱신한다.
+  - Matrix는 Three.js의 좌표 변환 및 GPU의 렌더링 과정에서 사용되므로, 일반적으로 개발자가 직접 계산하거나 조작할 필요가 없다.
+  - `position`, `rotation`(또는 `quaternion`), `scale`은 값을 설정하는 순서와 관계없이 동일한 결과를 얻을 수 있다.
+    - Three.js가 내부적으로 정해진 순서에 따라 변환 행렬을 구성하기 때문이다.
 
 ## position
 
@@ -135,4 +136,22 @@ mesh.quaternion.setFromAxisAngle(
 
 ## lookAt
 
--
+- `Object3D`에서 제공하는 메서드로, 객체가 특정 지점을 바라보도록 회전시킨다.
+  - `Camera`와 `Light`는 로컬 -Z축이 타겟을 향하도록 회전한다.
+  - 일반적인 `Object3D`와 `Mesh`는 로컬 +Z축이 타겟을 향하도록 회전한다.
+- 바라볼 대상의 위치를 월드 좌표계 기준으로 전달한다.
+  - `Vector3` 객체 또는 `x`, `y`, `z` 좌표를 직접 전달할 수 있다.
+- 카메라가 특정 객체를 바라보게 하거나, 캐릭터 또는 대포 등이 특정 대상을 향하도록 할 때 사용할 수 있다.
+
+```typescript
+import { Vector3 } from "three";
+
+// Camera가 Mesh의 위치를 바라보도록 회전
+camera.lookAt(mesh.position);
+
+// Camera가 원점(0, 0, 0)을 바라보도록 회전
+camera.lookAt(new Vector3(0, 0, 0));
+
+// 또는 x, y, z 좌표를 직접 전달할 수 있다.
+camera.lookAt(0, 0, 0);
+```
