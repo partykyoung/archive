@@ -63,10 +63,10 @@ scene.add(axesHelper);
   - `Vector3`에서 제공하는 메서드를 사용할 수 있다.
   - 각 축의 값을 개별적으로 변경하거나 `set()` 메서드로 한 번에 설정할 수 있다.
 - 각 축의 `scale` 값에 따라 객체의 크기가 변경된다.
-  - **1** : 원래 크기를 유지한다.
-  - **0.5** : 해당 축의 크기를 절반으로 줄인다.
-  - **2** : 해당 축의 크기를 두 배로 늘린다.
-  - **0** : 해당 축의 크기를 0으로 만들어 납작하게 만든다.
+  - **1**: 원래 크기를 유지한다.
+  - **0.5**: 해당 축의 크기를 절반으로 줄인다.
+  - **2**: 해당 축의 크기를 두 배로 늘린다.
+  - **0**: 해당 축의 크기를 0으로 만들어 납작하게 만든다.
 - 음수 값을 사용하면 해당 축을 기준으로 객체가 반전된다.
   - 반전된 객체는 면의 방향이나 렌더링 처리에 영향을 줄 수 있으므로 주의해야 한다.
 
@@ -79,13 +79,58 @@ mesh.scale.z = 1;
 mesh.scale.set(2, 0.5, 0.5);
 ```
 
-## **Rotate objects**
+## Rotate objects
 
-- Three.js에서는 객체의 회전을 rotation과 quaternion 두 가지 속성으로 설정할 수 있다.
-  - **`rotation`** : Euler Angle(오일러 각)을 사용하는 직관적인 방식
-  - **`quaternion`** : Quaternion(사원수)을 사용하는 방식으로, 회전 보간이나 복잡한 회전 처리에 유리하다.
+- Three.js에서는 객체의 회전을 `rotation`과 `quaternion` 두 가지 속성으로 설정할 수 있다.
+  - **`rotation`**: Euler Angle을 사용하는 직관적인 방식
+  - **`quaternion`**: Quaternion을 사용하는 방식으로, 회전 보간이나 복잡한 회전 처리에 유리하다.
   - 두 속성은 서로 동기화되므로 하나를 변경하면 다른 하나도 자동으로 업데이트된다.
 
 ### rotation
 
-### 
+- rotation은 Vector3가 아니라 Euler 클래스의 인스턴스이다.
+  - **x**: X축을 중심으로 회전
+  - **y**: Y축을 중심으로 회전
+  - **z**: Z축을 중심으로 회전
+- 각 축의 회전 각도는 라디안(Radian) 단위를 사용한다.
+  - JavaScript에서는 Math.PI를 통해 π(파이) 값을 사용할 수 있다.
+    - Math.PI: 180°
+    - Math.PI / 2: 90°
+    - Math.PI * 2: 360°
+- Euler는 회전 순서에 따라 최종 회전 결과가 달라질 수 있다.
+  - Three.js에서는 기본적으로 XYZ 순서를 사용하며, rotation.order로 변경할 수 있다.
+  - 특정 회전 상태에서는 두 회전축이 겹쳐 하나의 회전 자유도를 잃는 Gimbal Lock(짐벌 락) 현상이 발생할 수 있다.
+    - EX) 기본 XYZ 회전 순서에서 Y축을 90도 회전하면 X축과 Z축의 회전 방향이 겹치게 된다.
+      이로 인해 각 축의 회전을 독립적으로 제어하기 어려워진다.
+    - 이러한 문제를 피하기 위해 Quaternion 방식을 사용할 수 있다.
+
+```typescript
+// X축을 중심으로 45도 회전
+mesh.rotation.x = Math.PI * 0.25;
+
+// Y축을 중심으로 45도 회전
+mesh.rotation.y = Math.PI * 0.25;
+```
+
+### quaternion
+- Quaternion(사원수)은 3D 공간에서 객체의 회전을 표현하는 수학적 방법이다.
+- quaternion은 Quaternion 클래스의 인스턴스로, x, y, z, w 네 개의 값을 가진다.
+  - Euler와 달리 각 값이 특정 축의 회전 각도를 직접 의미하지 않는다.
+  - 네 개의 값을 조합하여 객체의 회전 상태를 표현한다.
+- Euler 방식의 한계를 보완하며, 다음과 같은 장점이 있다.
+  - **Gimbal Lock 방지**: Quaternion을 이용해 회전을 처리하면 Euler 방식에서 발생하는 Gimbal Lock을 피할 수 있다.
+  - **부드러운 회전 보간**: 두 회전 상태 사이를 자연스럽게 연결하는 데 유리하다.
+- 일반적인 회전 설정에는 직관적인 rotation을 사용하고, 복잡한 회전이나 회전 보간이 필요한 경우 quaternion을 활용할 수 있다.
+
+```typescript
+import { Vector3 } from "three";
+
+// Y축을 중심으로 90도 회전
+mesh.quaternion.setFromAxisAngle(
+  new Vector3(0, 1, 0), // 회전축
+  Math.PI / 2           // 회전 각도 (90도)
+);
+```
+
+## lookAt
+-
