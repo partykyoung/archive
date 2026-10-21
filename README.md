@@ -1,2 +1,3 @@
-# book-review
-개발 서적을 읽고 정리하는 Repository
+# Archive
+
+읽은 개발 서적과 수강한 강의의 학습 내용을 기록하는 저장소
