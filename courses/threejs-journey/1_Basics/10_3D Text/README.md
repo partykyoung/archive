@@ -54,22 +54,21 @@ fontLoader.load(
 );
 ```
 
-### FontLoader와 TextureLoader의 차이
+### `FontLoader`와 `TextureLoader`의 차이
 
 - `FontLoader`는 이전에 사용한 `TextureLoader`와 비슷한 방식으로 동작한다.
   - 두 로더 모두 파일을 비동기적으로 불러오지만, `load()`의 반환값에는 차이가 있다.
 - `TextureLoader.load()`는 `Texture` 객체를 즉시 반환하므로, 이미지 로딩이 완료되기 전에도 머티리얼에 전달할 수 있다.
-- 반면 FontLoader.load()는 undefined를 반환한다.
-  - 로딩이 완료되면 onLoad 콜백의 인자로 전달되는 Font 객체를 사용해야 한다.
+- 반면 `FontLoader.load()`는 `undefined`를 반환한다.
+  - 로딩이 완료되면 `onLoad` 콜백의 인자로 전달되는 `Font` 객체를 사용해야 한다.
 
 ### `loadAsync()`
 
-- 부모 클래스인 Loader에서 제공하는 메서드
-  - TextureLoader와 FontLoader 모두 사용할 수 있다.
-- 비동기 로딩이 완료되면 로드된 객체로 이행되는 Promise를 반환한다.
-  - FontLoader에서는 Font 객체를, TextureLoader에서는 Texture 객체를 반환한다.
-- await로 로딩 완료를 기다리면, 콜백을 직접 작성하지 않고도 객체를 받아 사용할 수 있다.
-
+- 부모 클래스인 `Loader`에서 제공하는 메서드
+  - `TextureLoader`와 `FontLoader` 모두 사용할 수 있다.
+- 비동기 로딩이 완료되면 로드된 객체로 이행되는 `Promise`를 반환한다.
+  - `FontLoader`에서는 `Font` 객체를, `TextureLoader`에서는 `Texture` 객체를 반환한다.
+- `await`로 로딩 완료를 기다리면, 콜백을 직접 작성하지 않고도 객체를 받아 사용할 수 있다.
 
 ```typescript
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
@@ -86,7 +85,7 @@ console.log(font);
 
 ## Create the geometry
 
-- 3D 텍스트를 생성하려면 **[`TextGeometry`](https://threejs.org/docs/?q=TextGeometry#TextGeometry)**를 사용해야 한다.
+- 3D 텍스트를 생성하려면 [`TextGeometry`](https://threejs.org/docs/?q=TextGeometry#TextGeometry)를 사용해야 한다.
 
 ```typescript
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
@@ -111,10 +110,10 @@ const textGeometry = new TextGeometry('Kyoungah', {
 });
 ```
 
-- 텍스트가 길거나 세그먼트 수가 많을수록 **`TextGeometry`** 생성 비용이 커질 수 있다.
+- 텍스트가 길거나 세그먼트 수가 많을수록 `TextGeometry` 생성 비용이 커질 수 있다.
   - 불필요한 재생성을 피하고, 원하는 모양을 유지하는 범위에서 `curveSegments`와 `bevelSegments` 값을 조절하는 것이 좋다.
   - 세그먼트 수를 줄이면 폴리곤 수가 줄어드는 대신 곡선과 베벨이 각져 보일 수 있다.
-    - **로우 폴리(Low Poly)**: 적은 수의 폴리곤(주로 삼각형)으로 3D 모델을 구성하는 방식.
+    - **로우 폴리(Low Poly)**: 적은 수의 폴리곤(주로 삼각형)으로 3D 모델을 구성하는 방식
 
 > **베벨(bevel)**은 물체의 날카로운 모서리를 비스듬하게 깎아내는 처리이다.
 >
@@ -126,7 +125,7 @@ const textGeometry = new TextGeometry('Kyoungah', {
 
 ### Bounding
 
-- **Bounding**: **Geometry**가 공간에서 얼마나 많은 영역을 차지하고 있는지 알려주는 정보.
+- **Bounding**: Geometry가 공간에서 얼마나 많은 영역을 차지하고 있는지 알려주는 정보
   - 박스(Box) 또는 구(Sphere) 형태로 표현할 수 있다.
 
 #### 1. 바운딩 박스 계산하기
@@ -144,8 +143,8 @@ console.log(textGeometry.boundingBox);
 ```
 
 - `computeBoundingBox()`는 계산 결과를 반환하는 대신, Geometry의 `boundingBox` 속성을 `Box3` 객체로 갱신한다. 이 객체에는 다음 두 가지 속성이 있다.
-  - `max`: 바운딩 박스의 최대 좌표.
-  - `min`: 바운딩 박스의 최소 좌표.
+  - `max`: 바운딩 박스의 최대 좌표
+  - `min`: 바운딩 박스의 최소 좌표
     - `bevelThickness`와 `bevelSize`의 영향 때문에 `min` 속성의 값은 0이 아니다.
 
 #### 2. Geometry의 위치 이동하기
