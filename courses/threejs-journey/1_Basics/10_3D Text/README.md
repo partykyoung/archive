@@ -1,7 +1,7 @@
 # 3D Text
 
 - Three.js에서는 `TextGeometry` 클래스를 사용하여 입체적인 3D 텍스트를 생성할 수 있다.
-  - `TextGeometry`는 텍스트를 `Geometry`로 생성하므로, `Material`과 결합하여 `Mesh`로 사용할 수 있다.
+  - `TextGeometry`는 텍스트의 3D 형태를 나타내는 지오메트리를 생성하며, `Material`과 결합하여 `Mesh`로 사용할 수 있다.
 - `TextGeometry`를 사용하려면 `Font` 객체가 필요하다.
   - 일반적으로 Typeface JSON 형식의 폰트 데이터를 `FontLoader`로 불러와 사용한다.
 
@@ -16,7 +16,7 @@
 ### Three.js에서 제공하는 폰트 사용하기
 
 - Three.js는 `TextGeometry`에서 사용할 수 있는 Typeface JSON 형식의 폰트 파일을 예제 리소스로 제공한다.
-  - `FontLoader`를 사용하여 해당 파일을 불러올 수 있다.
+  - [`FontLoader`](https://threejs.org/docs/pages/FontLoader.html) 클래스를 사용하여 해당 파일을 불러올 수 있다.
 
 ```typescript
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
@@ -35,10 +35,10 @@ fontLoader.load(
 ## Load the font
 
 - Typeface JSON 형식의 폰트 파일을 불러오려면 [`FontLoader`](https://threejs.org/docs/pages/FontLoader.html) 클래스를 사용한다.
-- `load()` 메서드를 통해 Typeface JSON 형식의 폰트 파일을 비동기적으로 불러올 수 있다.
-  - **첫 번째 인자(`url`)**: 폰트 파일의 URL
-  - **두 번째 인자(`onLoad`)**: 폰트 로딩이 완료되면 실행되는 `onLoad` 콜백 함수
-- 로딩이 완료되면 `onLoad` 콜백의 `font` 인자로 `Font` 객체가 전달된다.
+  - `load()` 메서드를 통해 Typeface JSON 형식의 폰트 파일을 비동기적으로 불러올 수 있다.
+    - **첫 번째 인자(`url`)**: 폰트 파일의 URL
+    - **두 번째 인자(`onLoad`)**: 폰트 로딩이 완료되면 실행되는 `onLoad` 콜백 함수
+      - 로딩이 완료되면 `onLoad` 콜백의 `font` 인자로 `Font` 객체가 전달된다.
 
 ```typescript
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
@@ -54,18 +54,22 @@ fontLoader.load(
 );
 ```
 
-### `TextureLoader`와의 차이
+### FontLoader와 TextureLoader의 차이
 
 - `FontLoader`는 이전에 사용한 `TextureLoader`와 비슷한 방식으로 동작한다.
   - 두 로더 모두 파일을 비동기적으로 불러오지만, `load()`의 반환값에는 차이가 있다.
 - `TextureLoader.load()`는 `Texture` 객체를 즉시 반환하므로, 이미지 로딩이 완료되기 전에도 머티리얼에 전달할 수 있다.
-- 반면 `FontLoader.load()`는 `Font` 객체를 반환하지 않는다.
-  - 로딩이 완료되면 `onLoad` 콜백의 인자로 `Font` 객체를 전달받아 사용한다.
+- 반면 FontLoader.load()는 undefined를 반환한다.
+  - 로딩이 완료되면 onLoad 콜백의 인자로 전달되는 Font 객체를 사용해야 한다.
 
 ### `loadAsync()`
 
-- `loadAsync()`는 `Promise`를 반환한다.
-  - `await`로 로딩 완료를 기다리면, 콜백을 직접 작성하지 않고도 `Font` 객체를 받아 사용할 수 있다.
+- 부모 클래스인 Loader에서 제공하는 메서드
+  - TextureLoader와 FontLoader 모두 사용할 수 있다.
+- 비동기 로딩이 완료되면 로드된 객체로 이행되는 Promise를 반환한다.
+  - FontLoader에서는 Font 객체를, TextureLoader에서는 Texture 객체를 반환한다.
+- await로 로딩 완료를 기다리면, 콜백을 직접 작성하지 않고도 객체를 받아 사용할 수 있다.
+
 
 ```typescript
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
