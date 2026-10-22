@@ -139,11 +139,11 @@ mesh.quaternion.setFromAxisAngle(
 - `Object3D`에서 제공하는 메서드로, 객체가 특정 지점을 바라보도록 회전시킨다.
   - 객체의 위치는 변경하지 않고, 지정한 타겟을 향하도록 회전한다.
   - 객체 종류에 따라 타겟을 향하는 축이 다르다.
-    - Camera, Light: 로컬 -Z축
-    - 일반 Object3D, Mesh: 로컬 +Z축
+    - `Camera`, `Light`: 로컬 -Z축
+    - 일반 `Object3D`, `Mesh`: 로컬 +Z축
 - 카메라가 특정 객체를 바라보거나, 대포가 적을 향하도록 회전하거나, 캐릭터의 시선을 특정 물체로 향하게 할 때 사용할 수 있다.
-  - 파라미터: 바라볼 대상의 월드 좌표
-    - `Vector3` 객체 또는 `x`, `y`, `z` 좌표를 직접 전달할 수 있다.
+- 파라미터: 바라볼 대상의 월드 좌표
+  - `Vector3` 객체 또는 `x`, `y`, `z` 좌표를 직접 전달할 수 있다.
 
 ```typescript
 import { Vector3 } from "three";
@@ -156,4 +156,54 @@ camera.lookAt(new Vector3(0, 0, 0));
 
 // 또는 x, y, z 좌표를 직접 전달할 수 있다.
 camera.lookAt(0, 0, 0);
+```
+
+## Scene graph
+
+- 객체들이 부모-자식 관계로 연결된 계층 구조를 의미한다.
+  - `Group` 클래스를 사용하면 여러 객체를 하나의 그룹으로 묶어 관리할 수 있다.
+  - 그룹의 위치(`position`), 회전(`rotation`), 크기(`scale`)를 변경하면 그룹에 속한 모든 자식 객체에도 영향을 준다.
+  - `Group`은 `Object3D`를 상속하므로 `Object3D`의 속성과 메서드를 사용할 수 있다.
+
+### Group 사용 방법
+
+1. `Group`을 인스턴스화하여 `scene`에 추가한다.
+2. 객체를 생성한 후 `scene`에 직접 추가하는 대신 `group.add()`를 사용해 그룹에 추가한다.
+
+### 부모-자식 관계
+
+- 자식 객체의 위치는 부모 객체의 로컬 좌표계를 기준으로 한다.
+- 부모 객체의 변환은 자식 객체에도 함께 적용된다.
+
+```typescript
+import { BoxGeometry, Mesh, MeshBasicMaterial, Group } from "three";
+
+const group = new Group();
+
+group.position.y = 1;
+group.scale.y = 2;
+
+scene.add(group);
+
+const cube1 = new Mesh(
+  new BoxGeometry(1, 1, 1),
+  new MeshBasicMaterial({ color: 0xff0000 })
+);
+
+const cube2 = new Mesh(
+  new BoxGeometry(1, 1, 1),
+  new MeshBasicMaterial({ color: 0x00ff00 })
+);
+
+const cube3 = new Mesh(
+  new BoxGeometry(1, 1, 1),
+  new MeshBasicMaterial({ color: 0x0000ff })
+);
+
+cube2.position.x = -2;
+cube3.position.x = 2;
+
+group.add(cube1);
+group.add(cube2);
+group.add(cube3);
 ```
