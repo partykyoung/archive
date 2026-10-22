@@ -1,12 +1,12 @@
 # Transform objects
 
-- Three.js에서는 [`Object3D`](https://threejs.org/docs/pages/Object3D.html)의 속성을 통해 객체의 위치, 크기, 회전을 변경할 수 있다.
-  - **[`position`](https://threejs.org/docs/pages/Object3D.html#position)**: 객체의 위치를 설정한다.
-  - **[`scale`](https://threejs.org/docs/pages/Object3D.html#scale)**: 객체의 크기를 설정한다.
-  - **[`rotation`](https://threejs.org/docs/pages/Object3D.html#rotation)**: Euler Angle(오일러 각)을 사용하여 객체의 회전을 설정한다.
-  - **[`quaternion`](https://threejs.org/docs/pages/Object3D.html#quaternion)**: Quaternion(사원수)을 사용하여 객체의 회전을 설정한다.
+- Three.js에서는 `Object3D`의 속성을 통해 객체의 위치, 크기, 회전을 변경할 수 있다.
+  - **`position`**: 객체의 위치를 설정한다.
+  - **`scale`**: 객체의 크기를 설정한다.
+  - **`rotation`**: Euler Angle(오일러 각)을 사용하여 객체의 회전을 설정한다.
+  - **`quaternion`**: Quaternion(사원수)을 사용하여 객체의 회전을 설정한다.
     - `rotation`과 `quaternion`은 동일한 회전을 서로 다른 방식으로 표현하며, 값이 서로 동기화된다.
-  - [`Mesh`](https://threejs.org/docs/pages/Mesh.html), [`PerspectiveCamera`](https://threejs.org/docs/pages/PerspectiveCamera.html) 등 `Object3D`를 상속받는 모든 객체는 이러한 속성을 가진다.
+  - `Mesh`, `PerspectiveCamera` 등 `Object3D`를 상속받는 모든 객체는 이러한 속성을 가진다.
 - Three.js는 `position`, `rotation`(또는 `quaternion`), `scale`을 기반으로 Matrix(행렬)를 자동으로 생성하고 갱신한다.
   - Matrix는 Three.js의 좌표 변환 및 GPU의 렌더링 과정에서 사용되므로, 일반적으로 개발자가 직접 계산하거나 조작할 필요가 없다.
   - `position`, `rotation`(또는 `quaternion`), `scale`은 값을 설정하는 순서와 관계없이 동일한 결과를 얻을 수 있다.
@@ -83,8 +83,8 @@ mesh.scale.set(2, 0.5, 0.5);
 ## Rotate objects
 
 - Three.js에서는 객체의 회전을 `rotation`과 `quaternion` 두 가지 속성으로 설정할 수 있다.
-  - **[`rotation`](https://threejs.org/docs/pages/Object3D.html#rotation)**: Euler Angle을 사용하는 직관적인 방식
-  - **[`quaternion`](https://threejs.org/docs/pages/Object3D.html#quaternion)**: Quaternion을 사용하는 방식으로, 회전 보간이나 복잡한 회전 처리에 유리하다.
+  - **`rotation`**: Euler Angle을 사용하는 직관적인 방식
+  - **`quaternion`**: Quaternion을 사용하는 방식으로, 회전 보간이나 복잡한 회전 처리에 유리하다.
   - 두 속성은 서로 동기화되므로 하나를 변경하면 다른 하나도 자동으로 업데이트된다.
 
 ### [rotation](https://threejs.org/docs/pages/Object3D.html#rotation)
@@ -139,7 +139,7 @@ mesh.quaternion.setFromAxisAngle(
 - `Object3D`에서 제공하는 메서드로, 객체가 특정 지점을 바라보도록 회전시킨다.
   - 객체의 위치는 변경하지 않고, 지정한 타겟을 향하도록 회전한다.
   - 객체 종류에 따라 타겟을 향하는 축이 다르다.
-    - [`Camera`](https://threejs.org/docs/pages/Camera.html), [`Light`](https://threejs.org/docs/pages/Light.html): 로컬 -Z축
+    - `Camera`, `Light`: 로컬 -Z축
     - 일반 `Object3D`, `Mesh`: 로컬 +Z축
 - 카메라가 특정 객체를 바라보거나, 대포가 적을 향하도록 회전하거나, 캐릭터의 시선을 특정 물체로 향하게 할 때 사용할 수 있다.
 - 파라미터: 바라볼 대상의 월드 좌표

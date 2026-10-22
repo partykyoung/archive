@@ -1,7 +1,7 @@
 # 3D Text
 
 - Three.js에서는 [`TextGeometry`](https://threejs.org/docs/pages/TextGeometry.html) 클래스를 사용하여 입체적인 3D 텍스트를 생성할 수 있다.
-  - `TextGeometry`는 텍스트의 3D 형태를 나타내는 지오메트리를 생성하며, [`Material`](https://threejs.org/docs/pages/Material.html)과 결합하여 [`Mesh`](https://threejs.org/docs/pages/Mesh.html)로 사용할 수 있다.
+  - `TextGeometry`는 텍스트의 3D 형태를 나타내는 지오메트리를 생성하며, `Material`과 결합하여 `Mesh`로 사용할 수 있다.
 - `TextGeometry`를 사용하려면 [`Font`](https://threejs.org/docs/pages/Font.html) 객체가 필요하다.
   - 일반적으로 Typeface JSON 형식의 폰트 데이터를 `FontLoader`로 불러와 사용한다.
 
@@ -56,10 +56,10 @@ fontLoader.load(
 
 ### `FontLoader`와 `TextureLoader`의 차이
 
-- `FontLoader`는 이전에 사용한 [`TextureLoader`](https://threejs.org/docs/pages/TextureLoader.html)와 비슷한 방식으로 동작한다.
+- `FontLoader`는 이전에 사용한 `TextureLoader`와 비슷한 방식으로 동작한다.
   - 두 로더 모두 파일을 비동기적으로 불러오지만, `load()`의 반환값에는 차이가 있다.
-- [`TextureLoader.load()`](https://threejs.org/docs/pages/TextureLoader.html#load)는 [`Texture`](https://threejs.org/docs/pages/Texture.html) 객체를 즉시 반환하므로, 이미지 로딩이 완료되기 전에도 머티리얼에 전달할 수 있다.
-- 반면 [`FontLoader.load()`](https://threejs.org/docs/pages/FontLoader.html#load)는 `undefined`를 반환한다.
+- `TextureLoader.load()`는 `Texture` 객체를 즉시 반환하므로, 이미지 로딩이 완료되기 전에도 머티리얼에 전달할 수 있다.
+- 반면 `FontLoader.load()`는 `undefined`를 반환한다.
   - 로딩이 완료되면 `onLoad` 콜백의 인자로 전달되는 `Font` 객체를 사용해야 한다.
 
 ### [`loadAsync()`](https://threejs.org/docs/pages/Loader.html#loadAsync)
@@ -142,7 +142,7 @@ textGeometry.computeBoundingBox();
 console.log(textGeometry.boundingBox);
 ```
 
-- [`computeBoundingBox()`](https://threejs.org/docs/pages/BufferGeometry.html#computeBoundingBox)는 계산 결과를 반환하는 대신, Geometry의 [`boundingBox`](https://threejs.org/docs/pages/BufferGeometry.html#boundingBox) 속성을 [`Box3`](https://threejs.org/docs/pages/Box3.html) 객체로 갱신한다. 이 객체에는 다음 두 가지 속성이 있다.
+- [`computeBoundingBox()`](https://threejs.org/docs/pages/BufferGeometry.html#computeBoundingBox)는 계산 결과를 반환하는 대신, Geometry의 `boundingBox` 속성을 [`Box3`](https://threejs.org/docs/pages/Box3.html) 객체로 갱신한다. 이 객체에는 다음 두 가지 속성이 있다.
   - [`max`](https://threejs.org/docs/pages/Box3.html#max): 바운딩 박스의 최대 좌표
   - [`min`](https://threejs.org/docs/pages/Box3.html#min): 바운딩 박스의 최소 좌표
     - `bevelThickness`와 `bevelSize`의 영향 때문에 `min` 속성의 값은 0이 아니다.

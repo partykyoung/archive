@@ -57,7 +57,7 @@
 ## [Three.js](https://threejs.org/manual/pages/fundamentals.html)
 
 - 웹 브라우저에서 3D 그래픽을 쉽게 구현할 수 있도록 도와주는 JavaScript 라이브러리
-- 주로 WebGL을 활용하여 3D 그래픽을 렌더링하며, [WebGPU](https://threejs.org/manual/pages/webgpurenderer)도 지원한다.
+- 주로 WebGL을 활용하여 3D 그래픽을 렌더링하며, WebGPU도 지원한다.
 - WebGL의 복잡한 저수준 처리를 추상화하여 개발자가 3D Scene을 직관적으로 구성하고 관리할 수 있도록 한다.
 
 ### WebGL과의 관계
@@ -67,23 +67,23 @@
 - **Three.js**는 이러한 저수준 처리를 추상화하여 객체 중심의 API로 3D Scene을 구성할 수 있도록 한다.
   - EX) 정육면체를 렌더링하는 경우
     - **WebGL**: 정점 데이터와 Buffer를 구성하고, Shader와 좌표 변환 등을 직접 설정해야 한다.
-    - **Three.js**: [`BoxGeometry`](https://threejs.org/docs/pages/BoxGeometry.html)로 형태를 정의하고, `Material`과 결합하여 `Mesh`를 생성한 뒤 `Scene`에 추가할 수 있다.
+    - **Three.js**: `BoxGeometry`로 형태를 정의하고, `Material`과 결합하여 `Mesh`를 생성한 뒤 `Scene`에 추가할 수 있다.
 
 ### 핵심 구성 요소
 
-- **[`Scene`](https://threejs.org/docs/pages/Scene.html)**: 3D 객체, 조명 등을 배치하고 관리하는 공간
-- **[`Camera`](https://threejs.org/docs/pages/Camera.html)**: 3D 공간을 바라보는 시점과 화면에 보이는 영역을 정의
-- **[`Geometry`](https://threejs.org/manual/pages/fundamentals.html)**: 객체의 형태를 정의하는 정점 데이터
-- **[`Material`](https://threejs.org/docs/pages/Material.html)**: 객체 표면의 색상, 질감, 빛에 대한 반응 등을 정의
-- **[`Mesh`](https://threejs.org/docs/pages/Mesh.html)**: `Geometry`와 `Material`을 결합한 3D 객체
-- **[`Renderer`](https://threejs.org/manual/pages/fundamentals.html)**: `Scene`과 `Camera`를 기반으로 최종 화면을 렌더링
+- **`Scene`**: 3D 객체, 조명 등을 배치하고 관리하는 공간
+- **`Camera`**: 3D 공간을 바라보는 시점과 화면에 보이는 영역을 정의
+- **`Geometry`**: 객체의 형태를 정의하는 정점 데이터
+- **`Material`**: 객체 표면의 색상, 질감, 빛에 대한 반응 등을 정의
+- **`Mesh`**: `Geometry`와 `Material`을 결합한 3D 객체
+- **`Renderer`**: `Scene`과 `Camera`를 기반으로 최종 화면을 렌더링
 
 ### 특징
 
 #### 다양한 3D 그래픽 기능 제공
 
 - 조명, 그림자, Texture, Camera 등 다양한 기능을 제공한다.
-- [Scene Graph](https://threejs.org/manual/pages/scenegraph.html)를 통해 객체 간의 계층 구조를 관리할 수 있다.
+- Scene Graph를 통해 객체 간의 계층 구조를 관리할 수 있다.
   - EX) 부모 객체를 이동하거나 회전시키면 자식 객체에도 변환이 적용된다.
 
 #### 높은 수준의 추상화와 확장성
