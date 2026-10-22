@@ -85,7 +85,8 @@ console.log(font);
 
 ## Create the geometry
 
-- 3D 텍스트를 생성하려면 [`TextGeometry`](https://threejs.org/docs/?q=TextGeometry#TextGeometry)를 사용해야 한다.
+- 3D 텍스트를 생성하려면 [`TextGeometry`](https://threejs.org/docs/pages/TextGeometry.html) 클래스를 사용한다.
+  - 텍스트 문자열과 옵션 객체를 전달하여 3D 지오메트리를 생성한다.
 
 ```typescript
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
@@ -110,76 +111,78 @@ const textGeometry = new TextGeometry('Kyoungah', {
 });
 ```
 
-- 텍스트가 길거나 Segment 수가 많을수록 `TextGeometry` 생성 비용이 커질 수 있다.
-  - 불필요한 재생성을 피하고, 원하는 모양을 유지하는 범위에서 `curveSegments`와 `bevelSegments` 값을 조절하는 것이 좋다.
-  - Segment 수를 줄이면 Polygon 수가 줄어드는 대신 곡선과 Bevel이 각져 보일 수 있다.
-    - **Low Poly(로우 폴리)**: 적은 수의 Polygon(주로 삼각형)으로 3D 모델을 구성하는 방식
-
-> **베벨(bevel)**은 물체의 날카로운 모서리를 비스듬하게 깎아내는 처리이다.
->
-> - 책상 모서리를 살짝 깎아 날카롭지 않게 만드는 것을 떠올리면 이해하기 쉽다.
-> - 3D 텍스트에서는 글자의 앞·뒷면과 옆면이 만나는 테두리에 적용한다.
->   - 이 부분에 빛이 반사되면서 글자의 입체감이 더 잘 드러난다.
+- **베벨(Bevel)**: 물체의 날카로운 모서리를 비스듬하게 깎거나 둥글게 처리하는 방식
+  - 3D 텍스트에서는 글자의 앞·뒷면과 옆면이 만나는 테두리에 적용한다.
+  - 조명과 머티리얼에 따라 베벨 부분에 빛이 반사되어 글자의 입체감이 더 잘 드러날 수 있다.
+- TextGeometry는 많은 삼각형(Polygon)으로 구성되므로, 텍스트가 길거나 Segment 수가 많을수록 생성 비용이 커질 수 있다.
+  - 불필요한 재생성을 피하고, `curveSegments`와 `bevelSegments` 값을 조절하여 Polygon 수를 줄이는 것이 좋다.
+    - **Low Poly(로우 폴리)**: 적은 수의 Polygon으로 3D 모델을 구성하는 방식
+  - 다만 Segment 수를 줄이면 곡선과 베벨이 각져 보일 수 있으므로, 원하는 디테일을 유지하는 범위에서 조절해야 한다.
 
 ## Center the text
 
 ### Bounding
 
-- **Bounding**: Geometry가 공간에서 얼마나 많은 영역을 차지하고 있는지 알려주는 정보
+![bounding](./images/1.png)
+
+- **Bounding**: 지오메트리가 3D 공간에서 차지하는 범위를 나타내는 정보
   - Box(박스) 또는 Sphere(구) 형태로 표현할 수 있다.
+  - **Bounding Box(바운딩 박스)**: 각 축의 최소·최대 좌표를 기준으로 지오메트리를 감싸는 박스
+  - **Bounding Sphere(바운딩 구)**: 지오메트리를 감싸는 구
 
 #### 1. 바운딩 박스 계산하기
 
-- Three.js는 필요할 때 물체를 감싸는 구를 자동으로 계산한다. 이를 **[Bounding Sphere(바운딩 구)](https://threejs.org/docs/pages/BufferGeometry.html#boundingSphere)**라고 한다.
-- 여기서는 각 축의 최소·최대 좌표를 이용해 텍스트의 중심을 구하기 위해 **[Bounding Box(바운딩 박스)](https://threejs.org/docs/pages/BufferGeometry.html#boundingBox)**를 직접 계산한다.
+- Three.js는 필요한 경우 지오메트리를 감싸는 [Bounding Sphere](https://threejs.org/docs/pages/BufferGeometry.html#boundingSphere)를 자동으로 계산한다.
+- 반면 [Bounding Box](https://threejs.org/docs/pages/BufferGeometry.html#boundingBox)는 자동으로 계산되지 않으므로, 필요한 경우 직접 계산해야 한다.
+  - 여기서는 텍스트의 중심을 구하기 위해 `computeBoundingBox()`를 사용한다.
 
 ```typescript
 // 생략
 
 textGeometry.computeBoundingBox();
 
-// Geometry의 boundingBox 속성을 통해 계산된 바운딩 박스를 확인할 수 있다.
+// 계산된 Bounding Box 확인
 console.log(textGeometry.boundingBox);
 ```
 
-- [`computeBoundingBox()`](https://threejs.org/docs/pages/BufferGeometry.html#computeBoundingBox)는 계산 결과를 반환하는 대신, Geometry의 `boundingBox` 속성을 [`Box3`](https://threejs.org/docs/pages/Box3.html) 객체로 갱신한다. 이 객체에는 다음 두 가지 속성이 있다.
-  - [`max`](https://threejs.org/docs/pages/Box3.html#max): Bounding Box의 최대 좌표
-  - [`min`](https://threejs.org/docs/pages/Box3.html#min): Bounding Box의 최소 좌표
-    - `bevelThickness`와 `bevelSize`의 영향 때문에 `min` 속성의 값은 0이 아니다.
+- computeBoundingBox()는 계산 결과를 반환하는 대신, 지오메트리의 boundingBox 속성을 Box3 객체로 갱신한다.
+  - Box3 객체에는 다음 두 가지 속성이 있다.
+    - min: Bounding Box의 최소 좌표
+    - max: Bounding Box의 최대 좌표
+  - 베벨 등의 영향으로 최소 좌표인 min이 0이 아닐 수 있다.
 
 #### 2. Geometry의 위치 이동하기
 
-- 이제 Geometry의 크기를 알게 되었으므로 객체의 위치를 이동할 수 있다.
-  - `Mesh`를 이동하는 대신 Geometry 자체를 이동한다.
-    - 이렇게 하면 `Mesh`의 위치를 바꾸지 않고, `Mesh`의 로컬 원점을 기준으로 텍스트 Geometry를 이동할 수 있다.
-    - `computeBoundingBox()`를 호출한 직후, Geometry의 [`translate()`](https://threejs.org/docs/pages/BufferGeometry.html#translate) 메서드를 사용할 수 있다.
+- Bounding Box의 최소·최대 좌표를 이용하면 지오메트리의 중심을 계산할 수 있다.
+  - 각 축의 중심 좌표는 (min + max) / 2로 계산한다.
+  - Mesh를 이동하는 대신 지오메트리 자체를 이동하여 중심을 로컬 원점 (0, 0, 0)에 맞춘다.
+    - 이렇게 하면 Mesh의 위치를 변경하지 않고 텍스트를 중앙 정렬할 수 있다.
+  - translate() 메서드를 사용하여 지오메트리를 이동한다.  
 
 ```typescript
-// 각 축의 최대 좌표에 0.5를 곱한 값을 빼서, 텍스트를 중앙 방향으로 이동시킨다.
+// 생략
 
-textGeometry.translate(
-  -textGeometry.boundingBox.max.x * 0.5,
-  -textGeometry.boundingBox.max.y * 0.5,
-  -textGeometry.boundingBox.max.z * 0.5,
-);
-```
+textGeometry.computeBoundingBox();
 
-#### 3. 베벨 값을 고려해 더 정확하게 중앙 정렬하기
+const boundingBox = textGeometry.boundingBox;
 
-```typescript
-// 더욱 정확하게 중앙에 배치하고 싶다면, bevelSize 값인 0.02도 빼주어야 한다.
-textGeometry.translate(
-  -(textGeometry.boundingBox.max.x - 0.02) * 0.5, // bevelSize 빼기
-  -(textGeometry.boundingBox.max.y - 0.02) * 0.5, // bevelSize 빼기
-  -(textGeometry.boundingBox.max.z - 0.03) * 0.5, // bevelThickness 빼기
-);
+if (boundingBox) {
+  const { min, max } = boundingBox;
+
+  textGeometry.translate(
+    -(min.x + max.x) * 0.5,
+    -(min.y + max.y) * 0.5,
+    -(min.z + max.z) * 0.5,
+  );
+}
 ```
 
 ### [`center()`](https://threejs.org/docs/pages/BufferGeometry.html#center)
 
-- `center()`는 내부에서 Bounding Box를 계산하고, 그 중심이 Geometry의 로컬 원점 `(0, 0, 0)`에 오도록 Geometry를 이동한다.
-  - `Mesh`의 위치는 변경하지 않는다.
-- 앞에서 직접 `translate()`로 중앙 정렬하는 방식 대신 사용할 수 있다.
+- center()는 내부에서 Bounding Box를 계산하고, 그 중심이 지오메트리의 로컬 원점 (0, 0, 0)에 오도록 이동시키는 메서드이다.
+  - Mesh의 위치는 변경하지 않는다.
+  - 베벨을 포함한 지오메트리의 전체 범위를 기준으로 중앙 정렬하므로, 베벨 값을 별도로 보정할 필요가 없다.
+- 앞에서 직접 translate()로 중앙 정렬하는 방식 대신 사용할 수 있다.
 
 ```typescript
 // 생략
@@ -187,8 +190,3 @@ textGeometry.translate(
 textGeometry.center();
 ```
 
-## Add a matcap material
-
-## Add objects
-
-## Optimize
