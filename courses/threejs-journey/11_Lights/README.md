@@ -65,7 +65,7 @@ scene.add(directionalLight.target);
   - 하늘을 향하는 표면은 하늘에서 오는 빛의 색상을 적용받는다.
   - 지면을 향하는 표면은 지면에서 오는 빛의 색상을 적용받는다.
   - 표면이 향하는 방향에 따라 두 색상이 혼합된다.
-- 첫 번째 매개변수는 `color`(하늘에서 오는 빛의 색상), 두 번째 매개변수는 [`groundColor`](https://threejs.org/docs/pages/HemisphereLight.html#groundColor)(지면에서 오는 빛의 색상), 세 번째 매개변수는 `intensity`(빛의 강도)이다.
+- 첫 번째 매개변수는 `skyColor`(하늘에서 오는 빛의 색상), 두 번째 매개변수는 [`groundColor`](https://threejs.org/docs/pages/HemisphereLight.html#groundColor)(지면에서 오는 빛의 색상), 세 번째 매개변수는 `intensity`(빛의 강도)이다.
 - `AmbientLight`가 표면의 방향과 관계없이 동일한 색상의 빛을 적용한다면, `HemisphereLight`는 **표면의 방향에 따라 빛의 색상이 달라진다.**
 - 실제 Light Bouncing을 계산하는 것은 아니며, 그림자를 생성하지 못한다.
 
@@ -337,7 +337,8 @@ floor.receiveShadow = true;
   - [`SpotLightHelper`](https://threejs.org/docs/pages/SpotLightHelper.html): 빛이 퍼지는 원뿔 형태를 표시한다.
   - [`RectAreaLightHelper`](https://threejs.org/docs/pages/RectAreaLightHelper.html): 빛을 방출하는 직사각형 면을 표시한다.
 - **Helper는 해당 조명 객체를 첫 번째 매개변수로 전달하여 생성한다.**
-  - `HemisphereLightHelper`, `DirectionalLightHelper`, `PointLightHelper`의 두 번째 매개변수는 Helper의 크기(`size`)이다.
+  - `HemisphereLightHelper`, `DirectionalLightHelper`의 두 번째 매개변수는 Helper의 크기(`size`)이다.
+  - `PointLightHelper`의 두 번째 매개변수는 구 형태 Helper의 크기(`sphereSize`)이다.
   - `SpotLightHelper`, `RectAreaLightHelper`의 두 번째 매개변수는 Helper의 색상(`color`)이다.
 - 일반적인 Helper는 `scene.add()`로 `Scene`에 추가한다.
   - 단, `RectAreaLightHelper`는 조명의 자식 객체로 추가해야 한다.
