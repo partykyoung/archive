@@ -22,9 +22,10 @@ import { AmbientLight } from 'three';
 const ambientLight = new AmbientLight(0xffffff, 1);
 
 // 또는 생성 후 속성 설정
-const ambientLight2 = new AmbientLight();
-ambientLight2.color.set(0xffffff);
-ambientLight2.intensity = 1;
+const ambientLight = new AmbientLight();
+
+ambientLight.color.set(0xffffff);
+ambientLight.intensity = 1;
 ```
 
 ## [`DirectionalLight`](https://threejs.org/docs/pages/DirectionalLight.html)
@@ -44,17 +45,18 @@ import { DirectionalLight } from 'three';
 const directionalLight = new DirectionalLight(0x00fffc, 0.9);
 
 // 또는 생성 후 속성 설정
-const directionalLight2 = new DirectionalLight();
-directionalLight2.color.set(0x00fffc);
-directionalLight2.intensity = 0.9;
+const directionalLight = new DirectionalLight();
 
-// 조명의 위치 변경
+directionalLight.color.set(0x00fffc);
+directionalLight.intensity = 0.9;
+
+// 조명 위치 변경
 directionalLight.position.set(1, 0.25, 0);
 
 // 조명이 바라보는 목표 위치 변경
 directionalLight.target.position.set(0, 1, 0);
 
-// target의 위치를 변경하는 경우 Scene에 추가해야 함
+// 조명과 target을 Scene에 추가하여 변경한 목표 위치 반영
 scene.add(directionalLight);
 scene.add(directionalLight.target);
 ```
@@ -72,11 +74,19 @@ scene.add(directionalLight.target);
 ```typescript
 import { HemisphereLight } from 'three';
 
+// 생성자에서 속성 설정
 const hemisphereLight = new HemisphereLight(
-  0xff0000, // 하늘에서 오는 빛의 색상 (빨간색)
-  0x0000ff, // 지면에서 오는 빛의 색상 (파란색)
-  0.9       // 빛의 강도
+  0xff0000, // skyColor: 하늘에서 오는 빛의 색상 (빨간색)
+  0x0000ff, // groundColor: 지면에서 오는 빛의 색상 (파란색)
+  0.9       // intensity: 빛의 강도
 );
+
+// 또는 생성 후 속성 설정
+const hemisphereLight = new HemisphereLight();
+
+hemisphereLight.color.set(0xff0000); // color: 하늘에서 오는 빛의 색상 (빨간색)
+hemisphereLight.groundColor.set(0x0000ff); // groundColor: 지면에서 오는 빛의 색상 (파란색)
+hemisphereLight.intensity = 0.9;
 ```
 
 ## [`PointLight`](https://threejs.org/docs/pages/PointLight.html)
@@ -91,10 +101,14 @@ const hemisphereLight = new HemisphereLight(
 ```typescript
 import { PointLight } from 'three';
 
-const pointLight = new PointLight(0xff9000, 1.5);
+// 생성자에서 속성 설정
+const pointLight = new PointLight(0xff9000, 5);
 
-// 조명 위치 변경
-pointLight.position.set(1, -0.5, 1);
+// 또는 생성 후 속성 설정
+const pointLight = new PointLight();
+
+pointLight.color.set(0xff9000);
+pointLight.intensity = 5;
 ```
 
 ### [`distance`](https://threejs.org/docs/pages/PointLight.html#distance)
@@ -108,11 +122,20 @@ pointLight.position.set(1, -0.5, 1);
 ```typescript
 import { PointLight } from 'three';
 
+// 생성자에서 속성 설정
 const pointLight = new PointLight(
-  0xff9000, // color
-  1.5,      // intensity
-  0.5       // distance
+  0xff9000, // color: 빛의 색상
+  5,        // intensity: 빛의 강도
+  1         // distance: 빛의 최대 도달 거리
 );
+
+// 또는 생성 후 속성 설정
+const pointLight = new PointLight(
+  0xff9000, // color: 빛의 색상
+  5,        // intensity: 빛의 강도
+);
+
+pointLight.distance = 1;
 ```
 
 ### [`decay`](https://threejs.org/docs/pages/PointLight.html#decay)
@@ -125,12 +148,22 @@ const pointLight = new PointLight(
 ```typescript
 import { PointLight } from 'three';
 
+// 생성자에서 속성 설정
 const pointLight = new PointLight(
-  0xff9000, // color
-  1.5,      // intensity
-  0,        // distance
-  2         // decay
+  0xff9000, // color: 빛의 색상
+  1.5,      // intensity: 빛의 강도
+  0,        // distance: 빛의 최대 도달 거리
+  1         // decay: 거리에 따른 빛의 감쇠 정도
 );
+
+// 또는 생성 후 속성 설정
+const pointLight = new PointLight(
+  0xff9000, // color: 빛의 색상
+  5,        // intensity: 빛의 강도
+  0,        // distance: 빛의 최대 도달 거리
+);
+
+pointLight.decay = 1;
 ```
 
 **`distance`와 `decay`의 차이**
@@ -160,20 +193,21 @@ import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUnifo
 // RectAreaLight 사용을 위한 초기화 (WebGLRenderer)
 RectAreaLightUniformsLib.init();
 
+// 생성자에서 속성 설정
 const rectAreaLight = new RectAreaLight(
-  0x4e00ff, // color
-  6,        // intensity
-  1,        // width
-  1         // height
+  0x4e00ff, // color: 빛의 색상
+  6,        // intensity: 빛의 강도
+  1,        // width: 너비
+  1         // height: 높이
 );
 
-// 조명 위치 변경
-rectAreaLight.position.set(-1.5, 0, 1.5);
+// 또는 생성 후 속성 설정
+const rectAreaLight = new RectAreaLight();
 
-// 원점을 향하도록 조명 회전
-rectAreaLight.lookAt(0, 0, 0);
-
-scene.add(rectAreaLight);
+rectAreaLight.color.set(0x4e00ff);
+rectAreaLight.intensity = 5;
+rectAreaLight.width = 1;
+rectAreaLight.height = 1;
 ```
 
 ## [`SpotLight`](https://threejs.org/docs/pages/SpotLight.html)
@@ -197,24 +231,25 @@ scene.add(rectAreaLight);
 ```typescript
 import { SpotLight } from 'three';
 
+// 생성자에서 속성 설정
 const spotLight = new SpotLight(
-  0x78ff00,     // color
-  4.5,          // intensity
-  10,           // distance
-  Math.PI * 0.1, // angle
-  0.25,         // penumbra
-  2             // decay
+  0x78ff00,      // color: 빛의 색상
+  1.5,           // intensity: 빛의 강도
+  10,            // distance: 빛의 최대 도달 거리
+  Math.PI * 0.1, // angle: 빛이 퍼지는 원뿔의 반각
+  0.25,          // penumbra: 가장자리가 부드럽게 감소하는 정도
+  2              // decay: 거리에 따른 빛의 감쇠 정도
 );
 
-// 조명 위치 변경
-spotLight.position.set(0, 2, 3);
+// 또는 생성 후 속성 설정
+const spotLight = new SpotLight();
 
-// 조명이 바라보는 목표 위치 변경
-spotLight.target.position.x = -0.75;
-
-// target의 위치를 변경하는 경우 Scene에 추가해야 함
-scene.add(spotLight);
-scene.add(spotLight.target);
+spotLight.color.set(0x78ff00);
+spotLight.intensity = 1.5;
+spotLight.distance = 10;
+spotLight.angle = Math.PI * 0.1;
+spotLight.penumbra = 0.25;
+spotLight.decay = 2;
 ```
 
 ### [`angle`](https://threejs.org/docs/pages/SpotLight.html#angle)
@@ -224,6 +259,26 @@ scene.add(spotLight.target);
   - 원뿔 전체의 각도가 아니라 중심축에서 가장자리까지의 각도이다.
   - 값이 커질수록 빛이 넓게 퍼진다.
 
+```typescript
+const spotLight = new SpotLight(
+  0x78ff00,
+  1.5,
+  10,
+  Math.PI * 0.1,
+);
+
+// 또는
+
+const spotLight = new SpotLight(
+  0x78ff00,
+  1.5,
+  10,
+);
+
+// 중심축에서 가장자리까지의 각도를 18도로 설정
+spotLight.angle = Math.PI * 0.1;
+```
+
 ### [`penumbra`](https://threejs.org/docs/pages/SpotLight.html#penumbra)
 
 - **빛의 가장자리가 얼마나 부드럽게 흐려지는지를 결정하는 속성**
@@ -231,6 +286,28 @@ scene.add(spotLight.target);
   - `0`: 가장자리가 선명하다.
   - `1`: 중심부터 가장자리까지 빛이 점진적으로 감소한다.
   - 값이 커질수록 빛이 감소하는 영역이 넓어진다.
+
+```typescript
+const spotLight = new SpotLight(
+  0x78ff00,
+  1.5,
+  10,
+  Math.PI * 0.1,
+  0.25,
+);
+
+// 또는
+
+const spotLight = new SpotLight(
+  0x78ff00,
+  1.5,
+  10,
+  Math.PI * 0.1,
+);
+
+// 가장자리가 부드럽게 감소하는 정도 설정
+spotLight.penumbra = 0.25;
+```
 
 ### [`target`](https://threejs.org/docs/pages/SpotLight.html#target)
 
@@ -245,7 +322,7 @@ Three.js는 `Scene`에 포함된 객체의 Transform Matrix(변환 행렬)을 �
 // 조명이 바라보는 목표 위치 변경
 spotLight.target.position.x = -0.75;
 
-// target을 Scene에 추가
+// target을 Scene에 추가하여 변경한 목표 위치 반영
 scene.add(spotLight.target);
 ```
 
@@ -351,28 +428,28 @@ import {
   SpotLightHelper,
 } from 'three';
 
-// HemisphereLight
+// HemisphereLight Helper 생성
 const hemisphereLightHelper = new HemisphereLightHelper(
   hemisphereLight,
   0.2
 );
 scene.add(hemisphereLightHelper);
 
-// DirectionalLight
+// DirectionalLight Helper 생성
 const directionalLightHelper = new DirectionalLightHelper(
   directionalLight,
   0.2
 );
 scene.add(directionalLightHelper);
 
-// PointLight
+// PointLight Helper 생성
 const pointLightHelper = new PointLightHelper(
   pointLight,
   0.2
 );
 scene.add(pointLightHelper);
 
-// SpotLight
+// SpotLight Helper 생성
 const spotLightHelper = new SpotLightHelper(spotLight);
 scene.add(spotLightHelper);
 ```
@@ -403,7 +480,7 @@ rectAreaLight.add(rectAreaLightHelper);
   - 애니메이션으로 조명이 계속 움직인다면 렌더링 루프에서 `update()`를 호출할 수 있다.
 
 ```typescript
-// 조명이 바라보는 방향 변경
+// 조명이 바라보는 목표 위치 변경
 spotLight.target.position.set(-0.75, 0, 0);
 
 // 월드 변환 행렬 갱신
