@@ -492,18 +492,3 @@ scene.updateMatrixWorld(true);
 // Helper 갱신
 spotLightHelper.update();
 ```
-
----
-
-## 조명별 특징 비교
-
-| 조명               | 빛의 형태                                | 거리 감쇠 | 그림자 생성 | 주요 조절 속성                            |
-| ------------------ | ---------------------------------------- | --------- | ----------- | ----------------------------------------- |
-| `AmbientLight`     | 방향 없는 균일한 조명                    | 없음      | 불가        | `color`, `intensity`                      |
-| `HemisphereLight`  | 하늘·지면 방향에 따라 색상이 변하는 조명 | 없음      | 불가        | `color`, `groundColor`, `intensity`       |
-| `DirectionalLight` | 평행하게 진행하는 방향성 조명            | 없음      | 가능        | `position`, `target`, `intensity`         |
-| `PointLight`       | 한 점에서 모든 방향으로 퍼지는 조명      | 있음      | 가능        | `position`, `distance`, `decay`           |
-| `RectAreaLight`    | 직사각형 면에서 방출되는 조명            | 있음      | 불가        | `width`, `height`, `rotation`             |
-| `SpotLight`        | 한 점에서 원뿔 형태로 퍼지는 조명        | 있음      | 가능        | `target`, `angle`, `penumbra`, `distance` |
-
-> 그림자 생성 가능 여부는 해당 조명이 기능을 지원하는지를 나타낸다. 실제 그림자를 보이려면 렌더러, 조명, 물체에 그림자 관련 속성을 별도로 설정해야 한다.
