@@ -1,4 +1,4 @@
-# Lights
+# [Lights](https://threejs.org/docs/pages/Light.html)
 
 - 조명이 객체의 표면에 영향을 주도록 하려면 **빛에 반응하는 Material**을 사용해야 한다.
   - `MeshLambertMaterial`, `MeshPhongMaterial`, `MeshToonMaterial`, `MeshStandardMaterial`, `MeshPhysicalMaterial` 등이 있다.
@@ -6,13 +6,13 @@
 - Three.js는 다양한 종류의 조명을 제공하며, 조명 종류에 따라 빛의 방향, 범위, 거리별 감쇠 등의 특성이 다르다.
   - 모든 조명이 방향과 거리에 영향을 받는 것은 아니다.
 
-## AmbientLight
+## [`AmbientLight`](https://threejs.org/docs/pages/AmbientLight.html)
 
 - `Scene`에 있는 객체에 **방향과 관계없이 균일하게 빛을 적용하는 조명**
-  - 첫 번째 매개변수는 `color`(색상), 두 번째 매개변수는 `intensity`(빛의 강도)이다.
+  - 첫 번째 매개변수는 [`color`](https://threejs.org/docs/pages/Light.html#color)(색상), 두 번째 매개변수는 [`intensity`](https://threejs.org/docs/pages/Light.html#intensity)(빛의 강도)이다.
   - 표면의 방향과 관계없이 동일한 조명 효과를 적용하므로 `AmbientLight`만 사용하면 물체의 입체감이 잘 드러나지 않는다.
   - 빛의 방향이 없어 그림자를 생성하지 못한다.
-- Three.js의 기본 실시간 렌더링은 주변 물체에 반사되는 Light Bouncing(간접광)을 자동으로 계산하지 않는다.
+- Three.js의 기본 실시간 렌더링은 주변 물체에서 반사된 빛에 의한 Light Bouncing(간접광)을 자동으로 계산하지 않는다.
   - 대신 강도가 낮은 `AmbientLight`를 사용하여 Light Bouncing과 비슷한 효과를 표현할 수 있다.
 
 ```typescript
@@ -27,7 +27,7 @@ ambientLight2.color.set(0xffffff);
 ambientLight2.intensity = 1;
 ```
 
-## DirectionalLight
+## [`DirectionalLight`](https://threejs.org/docs/pages/DirectionalLight.html)
 
 - **태양빛처럼 빛줄기가 서로 평행하게 진행하는 효과**를 만드는 조명
   - 첫 번째 매개변수는 `color`(색상), 두 번째 매개변수는 `intensity`(빛의 강도)이다.
@@ -59,13 +59,13 @@ scene.add(directionalLight);
 scene.add(directionalLight.target);
 ```
 
-## HemisphereLight
+## [`HemisphereLight`](https://threejs.org/docs/pages/HemisphereLight.html)
 
 - `AmbientLight`와 비슷하지만, **하늘과 지면에서 오는 빛을 서로 다른 색상으로 표현하는 조명**
   - 하늘을 향하는 표면은 하늘에서 오는 빛의 색상을 적용받는다.
   - 지면을 향하는 표면은 지면에서 오는 빛의 색상을 적용받는다.
   - 표면이 향하는 방향에 따라 두 색상이 혼합된다.
-- 첫 번째 매개변수는 `color`(하늘에서 오는 빛의 색상), 두 번째 매개변수는 `groundColor`(지면에서 오는 빛의 색상), 세 번째 매개변수는 `intensity`(빛의 강도)이다.
+- 첫 번째 매개변수는 `color`(하늘에서 오는 빛의 색상), 두 번째 매개변수는 [`groundColor`](https://threejs.org/docs/pages/HemisphereLight.html#groundColor)(지면에서 오는 빛의 색상), 세 번째 매개변수는 `intensity`(빛의 강도)이다.
 - `AmbientLight`가 표면의 방향과 관계없이 동일한 색상의 빛을 적용한다면, `HemisphereLight`는 **표면의 방향에 따라 빛의 색상이 달라진다.**
 - 실제 Light Bouncing을 계산하는 것은 아니며, 그림자를 생성하지 못한다.
 
@@ -79,7 +79,7 @@ const hemisphereLight = new HemisphereLight(
 );
 ```
 
-## PointLight
+## [`PointLight`](https://threejs.org/docs/pages/PointLight.html)
 
 - **전구나 라이터처럼 하나의 지점에서 모든 방향으로 빛을 방출하는 조명**
   - 광원의 크기는 무한히 작다고 가정한다.
@@ -97,7 +97,7 @@ const pointLight = new PointLight(0xff9000, 1.5);
 pointLight.position.set(1, -0.5, 1);
 ```
 
-### `distance`
+### [`distance`](https://threejs.org/docs/pages/PointLight.html#distance)
 
 - **빛이 도달하는 최대 거리를 설정하는 속성**
   - 기본값은 `0`이며, 빛의 도달 거리에 제한이 없다는 의미이다.
@@ -115,7 +115,7 @@ const pointLight = new PointLight(
 );
 ```
 
-### `decay`
+### [`decay`](https://threejs.org/docs/pages/PointLight.html#decay)
 
 - **광원에서 멀어질수록 빛이 얼마나 빠르게 약해지는지를 결정하는 속성**
   - 기본값은 `2`이며, 물리적으로 사실적인 역제곱 법칙을 따른다.
@@ -140,18 +140,18 @@ const pointLight = new PointLight(
 
 즉, `distance`는 **빛의 도달 범위**, `decay`는 **빛이 약해지는 방식**을 제어한다.
 
-## RectAreaLight
+## [`RectAreaLight`](https://threejs.org/docs/pages/RectAreaLight.html)
 
 - **사진 촬영장의 소프트박스처럼 직사각형 면에서 빛을 방출하는 조명**
   - 하나의 점이 아닌 직사각형 면 전체에서 빛을 방출한다.
   - 광원의 크기와 방향, 물체와의 거리에 따라 조명 효과가 달라진다.
-- 첫 번째 매개변수는 `color`(색상), 두 번째는 `intensity`(빛의 강도), 세 번째는 `width`(너비), 네 번째는 `height`(높이)이다.
+- 첫 번째 매개변수는 `color`(색상), 두 번째는 `intensity`(빛의 강도), 세 번째는 [`width`](https://threejs.org/docs/pages/RectAreaLight.html#width)(너비), 네 번째는 [`height`](https://threejs.org/docs/pages/RectAreaLight.html#height)(높이)이다.
 - **`MeshStandardMaterial`과 `MeshPhysicalMaterial`에서만 작동한다.**
 - `position`을 사용하여 조명의 위치를 이동하고, `rotation` 또는 `lookAt()`을 사용하여 빛을 방출하는 방향을 조절할 수 있다.
   - `DirectionalLight`와 달리 `target` 속성을 사용하지 않는다.
   - `lookAt(0, 0, 0)`은 조명이 원점을 향하도록 회전시킨다.
 - 그림자 생성을 지원하지 않는다.
-- `WebGLRenderer`에서는 `RectAreaLightUniformsLib.init()`을 호출해야 한다.
+- `WebGLRenderer`에서는 [`RectAreaLightUniformsLib.init()`](https://threejs.org/docs/pages/RectAreaLightUniformsLib.html#init)을 호출해야 한다.
 
 ```typescript
 import { RectAreaLight } from 'three';
@@ -176,7 +176,7 @@ rectAreaLight.lookAt(0, 0, 0);
 scene.add(rectAreaLight);
 ```
 
-## SpotLight
+## [`SpotLight`](https://threejs.org/docs/pages/SpotLight.html)
 
 - **손전등이나 무대 조명처럼 하나의 지점에서 특정 방향으로 원뿔 형태의 빛을 방출하는 조명**
   - `PointLight`와 달리 모든 방향이 아닌 특정 방향으로 빛을 비춘다.
@@ -191,7 +191,7 @@ scene.add(rectAreaLight);
 - 빛의 방향은 조명의 `position`에서 `target`을 향하는 방향으로 결정된다.
   - 기본적으로 `target`의 위치는 원점 `(0, 0, 0)`이다.
   - `position` 또는 `target`을 변경하여 빛이 들어오는 방향을 조절할 수 있다.
-  - `target`의 위치를 변경하는 경우 Scene에 추가해야 한다.
+  - `target`의 위치를 변경하는 경우 `Scene`에 추가해야 한다.
 - 그림자 생성을 지원하지만, 기본적으로 비활성화되어 있다.
 
 ```typescript
@@ -217,14 +217,14 @@ scene.add(spotLight);
 scene.add(spotLight.target);
 ```
 
-### angle
+### [`angle`](https://threejs.org/docs/pages/SpotLight.html#angle)
 
 - **빛이 퍼지는 원뿔의 범위를 결정하는 속성**
-  - 라디안(radian) 단위를 사용하며, 최대값은 `Math.PI / 2`(90도)이다.
+  - Radian(라디안) 단위를 사용하며, 최대값은 `Math.PI / 2`(90도)이다.
   - 원뿔 전체의 각도가 아니라 중심축에서 가장자리까지의 각도이다.
   - 값이 커질수록 빛이 넓게 퍼진다.
 
-### penumbra
+### [`penumbra`](https://threejs.org/docs/pages/SpotLight.html#penumbra)
 
 - **빛의 가장자리가 얼마나 부드럽게 흐려지는지를 결정하는 속성**
   - `0`부터 `1` 사이의 값을 사용한다.
@@ -232,14 +232,14 @@ scene.add(spotLight.target);
   - `1`: 중심부터 가장자리까지 빛이 점진적으로 감소한다.
   - 값이 커질수록 빛이 감소하는 영역이 넓어진다.
 
-### target
+### [`target`](https://threejs.org/docs/pages/SpotLight.html#target)
 
 - **조명이 빛을 비추는 방향을 결정하는 `Object3D` 객체**
   - `SpotLight`는 `position`에서 `target.position`을 향해 빛을 방출한다.
   - 기본적으로 `target`은 원점 `(0, 0, 0)`에 위치한다.
-  - `target.position`을 변경하려면 `target`을 Scene에 추가해야 한다.
+  - `target.position`을 변경하려면 `target`을 `Scene`에 추가해야 한다.
 
-Three.js는 Scene에 포함된 객체의 변환 행렬(Transform Matrix)을 자동으로 갱신한다. `target`이 Scene에 포함되지 않으면 위치를 변경하더라도 월드 변환 행렬이 자동으로 갱신되지 않아 조명 방향에 반영되지 않을 수 있다.
+Three.js는 `Scene`에 포함된 객체의 Transform Matrix(변환 행렬)을 자동으로 갱신한다. `target`이 `Scene`에 포함되지 않으면 위치를 변경하더라도 월드 변환 행렬이 자동으로 갱신되지 않아 조명 방향에 반영되지 않을 수 있다.
 
 ```typescript
 // 조명이 바라보는 목표 위치 변경
@@ -255,6 +255,36 @@ scene.add(spotLight.target);
 - `penumbra`: 빛의 가장자리가 얼마나 부드럽게 흐려지는지를 결정한다.
 
 즉, `angle`은 **빛의 범위**, `penumbra`는 **빛의 경계가 부드러워지는 정도**를 제어한다.
+
+## [Shadows](https://threejs.org/manual/pages/shadows.html)
+
+- **조명을 추가했다고 해서 그림자가 자동으로 생성되는 것은 아니다.**
+  - `DirectionalLight`, `PointLight`, `SpotLight`는 그림자 생성을 지원한다.
+  - `AmbientLight`, `HemisphereLight`, `RectAreaLight`는 그림자 생성을 지원하지 않는다.
+- `WebGLRenderer`에서는 Shadow Map(그림자 맵)을 활성화하고, 조명과 물체에 그림자 관련 속성을 설정해야 한다.
+  - [`renderer.shadowMap.enabled`](https://threejs.org/docs/pages/WebGLRenderer.html#shadowMap): Shadow Map 기능을 활성화한다.
+  - [`light.castShadow`](https://threejs.org/docs/pages/Object3D.html#castShadow): 해당 조명이 그림자를 생성하도록 설정한다.
+  - `mesh.castShadow`: 물체가 다른 물체에 그림자를 드리우도록 설정한다.
+  - [`mesh.receiveShadow`](https://threejs.org/docs/pages/Object3D.html#receiveShadow): 물체가 그림자를 받도록 설정한다.
+- 그림자를 받는 물체에는 그림자를 표현할 수 있는 Material을 사용해야 한다.
+
+```typescript
+// renderer, directionalLight, mesh, floor가 생성되어 있다고 가정
+renderer.shadowMap.enabled = true;
+
+// 조명이 그림자를 생성하도록 설정
+directionalLight.castShadow = true;
+
+// 물체가 그림자를 드리우도록 설정
+mesh.castShadow = true;
+
+// 바닥이 그림자를 받도록 설정
+floor.receiveShadow = true;
+```
+
+- Shadow Map은 조명의 시점에서 장면을 추가 렌더링하므로 GPU 비용이 발생한다.
+  - [`light.shadow.mapSize`](https://threejs.org/docs/pages/LightShadow.html#mapSize)가 클수록 그림자가 선명해질 수 있지만 메모리와 연산 비용도 증가한다.
+  - `DirectionalLight`는 그림자 카메라의 범위를 적절하게 좁혀 품질과 성능을 조절할 수 있다.
 
 ## Performance
 
@@ -276,7 +306,7 @@ scene.add(spotLight.target);
   - `SpotLight`
   - `RectAreaLight`
 
-위 분류는 일반적인 참고 기준이며, 실제 성능 비용은 Material, 조명 개수, 렌더러, 그림자 설정 등에 따라 달라질 수 있다.
+위 분류는 절대적인 성능 순위가 아닌 참고용 구분이며, 실제 성능 비용은 Material, 조명 개수, 렌더러, 그림자 설정 등에 따라 달라질 수 있다.
 
 특히 **그림자를 활성화하면 추가적인 렌더링 작업이 발생하여 성능 비용이 크게 증가할 수 있다.**
 
@@ -301,15 +331,15 @@ scene.add(spotLight.target);
   - 조명의 배치와 방향을 쉽게 확인하고 조절할 수 있다.
   - 조명마다 전용 Helper가 제공되며, 시각화하는 형태가 다르다.
 - 주요 조명 Helper는 다음과 같다.
-  - `HemisphereLightHelper`: 하늘과 지면의 색상 및 조명 방향을 구 형태로 표시한다.
-  - `DirectionalLightHelper`: 조명의 위치와 빛의 방향을 표시한다.
-  - `PointLightHelper`: 조명의 위치를 구 형태로 표시한다.
-  - `SpotLightHelper`: 빛이 퍼지는 원뿔 형태를 표시한다.
-  - `RectAreaLightHelper`: 빛을 방출하는 직사각형 면을 표시한다.
+  - [`HemisphereLightHelper`](https://threejs.org/docs/pages/HemisphereLightHelper.html): 하늘과 지면의 색상 및 조명 방향을 구 형태로 표시한다.
+  - [`DirectionalLightHelper`](https://threejs.org/docs/pages/DirectionalLightHelper.html): 조명의 위치와 빛의 방향을 표시한다.
+  - [`PointLightHelper`](https://threejs.org/docs/pages/PointLightHelper.html): 조명의 위치를 구 형태로 표시한다.
+  - [`SpotLightHelper`](https://threejs.org/docs/pages/SpotLightHelper.html): 빛이 퍼지는 원뿔 형태를 표시한다.
+  - [`RectAreaLightHelper`](https://threejs.org/docs/pages/RectAreaLightHelper.html): 빛을 방출하는 직사각형 면을 표시한다.
 - **Helper는 해당 조명 객체를 첫 번째 매개변수로 전달하여 생성한다.**
   - `HemisphereLightHelper`, `DirectionalLightHelper`, `PointLightHelper`의 두 번째 매개변수는 Helper의 크기(`size`)이다.
   - `SpotLightHelper`, `RectAreaLightHelper`의 두 번째 매개변수는 Helper의 색상(`color`)이다.
-- 일반적인 Helper는 `scene.add()`로 Scene에 추가한다.
+- 일반적인 Helper는 `scene.add()`로 `Scene`에 추가한다.
   - 단, `RectAreaLightHelper`는 조명의 자식 객체로 추가해야 한다.
 
 ```typescript
@@ -346,7 +376,7 @@ const spotLightHelper = new SpotLightHelper(spotLight);
 scene.add(spotLightHelper);
 ```
 
-### RectAreaLightHelper
+### `RectAreaLightHelper`
 
 - **`RectAreaLight`의 직사각형 광원 형태를 시각화하는 Helper**
   - Three.js의 기본 `three` 모듈에서 직접 가져오는 것이 아니라 별도의 Addon으로 제공된다.
@@ -354,8 +384,7 @@ scene.add(spotLightHelper);
   - 다른 Helper와 달리 `scene.add()`가 아닌 `rectAreaLight.add()`로 조명의 자식 객체로 추가한다.
 
 ```typescript
-import { RectAreaLightHelper } from
-  'three/addons/helpers/RectAreaLightHelper.js';
+import { RectAreaLightHelper } from 'three/addons/helpers/RectAreaLightHelper.js';
 
 const rectAreaLightHelper = new RectAreaLightHelper(
   rectAreaLight
@@ -365,7 +394,7 @@ const rectAreaLightHelper = new RectAreaLightHelper(
 rectAreaLight.add(rectAreaLightHelper);
 ```
 
-### update()
+### [`update()`](https://threejs.org/docs/pages/SpotLightHelper.html#update)
 
 - **조명의 위치, 방향 또는 속성이 변경되었을 때 Helper의 표시 상태를 갱신하는 메서드**
   - `DirectionalLightHelper`, `SpotLightHelper` 등에서 사용할 수 있다.
@@ -382,3 +411,18 @@ scene.updateMatrixWorld(true);
 // Helper 갱신
 spotLightHelper.update();
 ```
+
+---
+
+## 조명별 특징 비교
+
+| 조명               | 빛의 형태                                | 거리 감쇠 | 그림자 생성 | 주요 조절 속성                            |
+| ------------------ | ---------------------------------------- | --------- | ----------- | ----------------------------------------- |
+| `AmbientLight`     | 방향 없는 균일한 조명                    | 없음      | 불가        | `color`, `intensity`                      |
+| `HemisphereLight`  | 하늘·지면 방향에 따라 색상이 변하는 조명 | 없음      | 불가        | `color`, `groundColor`, `intensity`       |
+| `DirectionalLight` | 평행하게 진행하는 방향성 조명            | 없음      | 가능        | `position`, `target`, `intensity`         |
+| `PointLight`       | 한 점에서 모든 방향으로 퍼지는 조명      | 있음      | 가능        | `position`, `distance`, `decay`           |
+| `RectAreaLight`    | 직사각형 면에서 방출되는 조명            | 있음      | 불가        | `width`, `height`, `rotation`             |
+| `SpotLight`        | 한 점에서 원뿔 형태로 퍼지는 조명        | 있음      | 가능        | `target`, `angle`, `penumbra`, `distance` |
+
+> 그림자 생성 가능 여부는 해당 조명이 기능을 지원하는지를 나타낸다. 실제 그림자를 보이려면 `Shadows` 절의 설정이 필요하다.
